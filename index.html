@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聖誕年終抽獎</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <canvas id="fireworks-canvas"></canvas>
+    <div id="snow-container"></div>
+
+    <audio id="snd-bgm" src="/static/sounds/bgm.mp3" loop></audio>
+    <audio id="snd-spin" src="/static/sounds/spin.mp3"></audio>
+    <audio id="snd-stop" src="/static/sounds/stop.mp3"></audio>
+    <audio id="snd-win" src="/static/sounds/win.mp3"></audio>
+    <audio id="snd-firework" src="/static/sounds/firework.mp3"></audio>
+
+    <div id="loading-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <div class="spinner"></div>
+            <h2 class="blinking-text">系統連線運算中...</h2>
+        </div>
+    </div>
+
+    <div class="side-decor left">
+        <img src="/static/images/santa_tree.gif" alt="Left Decor">
+    </div>
+    <div class="side-decor right">
+        <img src="/static/images/santa_walk.gif" alt="Right Decor">
+    </div>
+
+    <div class="main-container">
+        
+        <div class="top-section-container">
+            <h1 class="christmas-title-large">🎄 2025 Merry Christmas 🎄</h1>
+            <div id="winners-grid-area" class="winners-grid"></div>
+        </div>
+
+        <div id="game-stage" class="game-stage">
+            <div class="machine-wrapper">
+                <div class="slot-machine-frame">
+                    <div class="lights-row top"></div>
+                    <div class="slot-screen">
+                        <div class="reels-container">
+                            <div class="reel-window"><div class="reel-strip" id="reel-0"></div></div>
+                            <div class="reel-window"><div class="reel-strip" id="reel-1"></div></div>
+                            <div class="reel-window"><div class="reel-strip" id="reel-2"></div></div>
+                            <div class="reel-window"><div class="reel-strip" id="reel-3"></div></div>
+                            <div class="reel-window"><div class="reel-strip" id="reel-4"></div></div>
+                            <div class="reel-window"><div class="reel-strip" id="reel-5"></div></div>
+                        </div>
+
+                        <div class="prize-display-area">
+                            <div class="prize-label" id="prize-level">目前獎項</div>
+                            <div class="prize-name" id="prize-item">獎品載入中...</div>
+                            <div class="prize-count" id="remain-count">剩餘: 0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lever-area">
+                    <button id="btn-start-draw" class="circle-start-btn" onclick="handleStartDraw()">
+                        <div class="btn-text">GO</div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="grand-image-modal" class="grand-modal hidden">
+                <div class="grand-decor left">
+                     <img src="/static/images/santa_gift.gif" alt="Grand Decor">
+                </div>
+                <div class="grand-decor right">
+                     <img src="/static/images/open_gift.gif" alt="Grand Decor">
+                </div>
+
+                <div class="winner-container">
+                    <h2 class="grand-title">🎉 GRAND WINNER 🎉</h2>
+                    <img id="grand-img" src="" alt="Prize">
+                    <h1 id="grand-winner-name"></h1>
+                    <button class="close-modal-btn" onclick="closeGrandModal()">關閉</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="next-step-container" class="next-step-container hidden">
+            <button id="btn-next-gift" class="gift-btn" onclick="goToNextLevel()">🎁</button>
+        </div>
+
+        <div id="finished-section" class="finished-overlay hidden">
+            <div class="finished-box">
+                <h1>🎉 抽獎圓滿結束 🎉</h1>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
